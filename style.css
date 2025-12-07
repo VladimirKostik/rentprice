@@ -3,17 +3,17 @@
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.4);
-    /* затемнённый фон под модалкой */
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 10px;
+    /* отступ, чтобы модалка не прилипала к краям на мобилках */
 }
 
 /* Модальное окно с фоном */
 .modal {
     position: relative;
     background: url('img/squared-teksturu-bumagi.jpg') center/cover no-repeat;
-    /* фон только внутри модалки */
     padding: 20px;
     width: 440px;
     height: 820px;
@@ -30,9 +30,9 @@
     border-radius: 10px;
     background: radial-gradient(circle, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, 0.7) 100%);
     pointer-events: none;
-    /* клики проходят к модалке */
 }
 
+/* Заголовок */
 h2 {
     text-align: center;
 }
@@ -59,7 +59,6 @@ input[type="number"] {
 /* Результирующие поля: Аренда, Залог, Комиссия, Сумма к заселению */
 .result {
     background: rgba(242, 242, 242, 0.8);
-    /* чуть прозрачные, чтобы фон просвечивал */
     padding: 8px 12px;
     border-radius: 10px;
     height: 40px;
@@ -110,4 +109,43 @@ input[type="checkbox"] {
 #resetBtn:active {
     background-color: #004080;
     transform: scale(0.98);
+}
+
+/* ===== Адаптивные стили ===== */
+@media (max-width: 500px) {
+    .modal {
+        width: 95%;
+        /* почти вся ширина экрана */
+        height: auto;
+        /* высота под контент */
+        padding: 15px;
+    }
+
+    .checkbox-group {
+        flex-direction: column;
+        /* на мобильных ставим чекбоксы друг под другом */
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    input[type="checkbox"] {
+        width: 25px;
+        height: 25px;
+    }
+
+    input[type="number"] {
+        padding: 6px;
+        font-size: 14px;
+    }
+
+    .result {
+        height: 35px;
+        font-size: 14px;
+        padding: 6px 10px;
+    }
+
+    #resetBtn {
+        font-size: 14px;
+        padding: 8px;
+    }
 }
