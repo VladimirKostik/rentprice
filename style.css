@@ -1,35 +1,113 @@
+/* Подложка под модалку (весь документ) */
 .modal-bg {
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.4);
+    /* затемнённый фон под модалкой */
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
+/* Модальное окно с фоном */
 .modal {
-    background: #fff;
+    position: relative;
+    background: url('img/squared-teksturu-bumagi.jpg') center/cover no-repeat;
+    /* фон только внутри модалки */
     padding: 20px;
-    width: 350px;
+    width: 440px;
+    height: 820px;
     border-radius: 10px;
+    overflow-y: auto;
+    box-sizing: border-box;
 }
 
+/* Размытие по краям модалки */
+.modal::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, 0.7) 100%);
+    pointer-events: none;
+    /* клики проходят к модалке */
+}
+
+h2 {
+    text-align: center;
+}
+
+/* Метки */
 label {
     display: block;
     margin-top: 12px;
     font-weight: bold;
 }
 
+/* Поля ввода чисел */
 input[type="number"] {
     width: 100%;
     padding: 8px;
     margin-top: 5px;
     box-sizing: border-box;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    background: #fff;
 }
 
+/* Результирующие поля: Аренда, Залог, Комиссия, Сумма к заселению */
 .result {
-    background: #f2f2f2;
-    padding: 8px;
-    border-radius: 6px;
+    background: rgba(242, 242, 242, 0.8);
+    /* чуть прозрачные, чтобы фон просвечивал */
+    padding: 8px 12px;
+    border-radius: 10px;
+    height: 40px;
+    display: flex;
+    align-items: center;
     margin-top: 5px;
+    font-weight: bold;
+}
+
+/* Группа чекбоксов на одной линии */
+.checkbox-group {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-top: 10px;
+}
+
+/* Чекбоксы */
+input[type="checkbox"] {
+    width: 30px;
+    height: 30px;
+    accent-color: #007BFF;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+/* Кнопка Сброс */
+#resetBtn {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-top: 20px;
+    background-color: #007BFF;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#resetBtn:hover {
+    background-color: #0056b3;
+    transform: scale(1.03);
+}
+
+#resetBtn:active {
+    background-color: #004080;
+    transform: scale(0.98);
 }

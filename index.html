@@ -3,7 +3,22 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Калькулятор</title>
+
+    <!-- Normalize -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/modern-normalize/3.0.1/modern-normalize.min.css"
+        integrity="sha512-q6WgHqiHlKyOqslT/lgBgodhd03Wp4BEqKeW6nNtlOY4quzyG3VoQKFrieaCeSnuVseNKRGpGeDU3qPmabCANg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+    <!-- Твой CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -12,43 +27,49 @@
     <div class="modal-bg">
         <div class="modal">
 
-            <h2>Калькулятор</h2>
+            <h2>КАЛЬКУЛЯТОР ПОДНЕВНОЙ АРЕНДЫ</h2>
 
-            <!-- 1. Базовая цена -->
+            <!-- Базовая цена -->
             <label for="basePrice">Базовая цена</label>
             <input type="number" id="basePrice" />
 
-            <!-- 2. Количество ночей -->
+            <!-- Количество ночей -->
             <label for="nights">Количество ночей</label>
             <input type="number" id="nights" />
 
-            <!-- 3. Процент снижения залога -->
+            <!-- Процент снижения залога -->
             <label for="depositPercent">Процент снижения залога (%)</label>
-            <input type="number" id="depositPercent" min="1" max="50" step="1" value="" />
+            <input type="number" id="depositPercent" min="0" max="50" step="10" value="" />
 
-            <!-- 4. Топ термин -->
-            <label>
-                <input type="checkbox" id="topTerm" />
-                Топ-термин
-            </label>
+            <!-- Чекбоксы на одной линии -->
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" id="topTerm" class="checkbox" />
+                    Топ-термин
+                </label>
+                <label>
+                    <input type="checkbox" id="existingClient" class="checkbox" />
+                    Существующий клиент
+                </label>
+            </div>
 
-            <!-- 5. Аренда -->
+            <!-- Аренда -->
             <label for="checkinPrice">Аренда</label>
             <div id="checkinPrice" class="result"></div>
 
-            <!-- 6. Залог -->
+            <!-- Залог -->
             <label for="deposit">Залог</label>
             <div id="deposit" class="result"></div>
 
-            <!-- 7. Комиссия -->
+            <!-- Комиссия -->
             <label for="commission">Комиссия</label>
             <div id="commission" class="result"></div>
 
-            <!-- 8. Сумма к заселению -->
+            <!-- Сумма к заселению -->
             <label for="total">Сумма к заселению</label>
             <div id="total" class="result"></div>
 
-            <!-- 9. Кнопка Сброс -->
+            <!-- Кнопка Сброс -->
             <button id="resetBtn">Сброс</button>
 
         </div>
