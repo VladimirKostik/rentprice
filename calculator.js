@@ -1,69 +1,111 @@
-// Получаем элементы
-const nightsInput = document.getElementById("nights");
-const basePriceInput = document.getElementById("basePrice");
-const topTermCheckbox = document.getElementById("topTerm");
+document.addEventListener("DOMContentLoaded", () => {
+    const basePriceInput = document.getElementById("basePrice");
+    const nightsInput = document.getElementById("nights");
+    const depositPercentInput = document.getElementById("depositPercent");
+    const topTermCheckbox = document.getElementById("topTerm");
 
-const checkinPriceOutput = document.getElementById("checkinPrice");
-const commissionOutput = document.getElementById("commission");
+    const rentElem = document.getElementById("checkinPrice");
+    const depositElem = document.getElementById("deposit");
+    const commissionElem = document.getElementById("commission");
+    const totalElem = document.getElementById("total");
+    const resetBtn = document.getElementById("resetBtn");
 
-// Функция расчёта
-function calculate() {
-  const nights = Number(nightsInput.value);
-  const basePrice = Number(basePriceInput.value);
-  const topTerm = topTermCheckbox.checked;
+    let basePercent = 0;
+    let commissionValue = 0;
+    let calculatedRent = 0;
 
-  if (!nights || !basePrice) {
-    checkinPriceOutput.textContent = "";
-    commissionOutput.textContent = "";
-    return;
-  }
-
-  let priceMultiplier = 0; // коэффициент увеличения цены
-  let commission = 0;
-
-  if (!topTerm) {
-    if (nights >= 1 && nights <= 3) {
-      priceMultiplier = 1.5;
-      commission = 1000;
-    } else if (nights >= 4 && nights <= 7) {
-      priceMultiplier = 1.0;
-      commission = 1500;
-    } else if (nights >= 8 && nights <= 14) {
-      priceMultiplier = 0.8;
-      commission = 2000;
-    } else if (nights >= 15 && nights <= 30) {
-      priceMultiplier = 0.5;
-      commission = 3000;
-    } else {
-      priceMultiplier = 0;
-      commission = 0;
+    function getBasePercent(nights, top) {
+        if (!top) {
+            if (nights <= 3) return { percent: 150, commission: 1000 };
+            if (nights <= 7) return { percent: 100, commission: 1500 };
+            if (nights <= 14) return { percent: 80, commission: 2000 };
+            return { percent: 50, commission: 3000 };
+        } else {
+            if (nights <= 3) return { percent: 300, commission: 1000 };
+            if (nights <= 7) return { percent: 150, commission: 1500 };
+            if (nights <= 14) return { percent: 100, commission: 2000 };
+            return { percent: 80, commission: 3000 };
+        }
     }
-  } else { // topTerm = true
-    if (nights >= 1 && nights <= 3) {
-      priceMultiplier = 3.0;
-      commission = 1000;
-    } else if (nights >= 4 && nights <= 7) {
-      priceMultiplier = 1.5;
-      commission = 1500;
-    } else if (nights >= 8 && nights <= 14) {
-      priceMultiplier = 1.0;
-      commission = 2000;
-    } else if (nights >= 15 && nights <= 30) {
-      priceMultiplier = 0.8;
-      commission = 3000;
-    } else {
-      priceMultiplier = 0;
-      commission = 0;
+
+    function calculateBase() {
+        const base = Number(basePriceInput.value);
+        const nights = Number(nightsInput.value);
+        const top = topTermCheckbox.checked;
+
+        if (!base || !nights) {
+            rentElem.textContent = "";
+            depositElem.textContent = "";
+            commissionElem.textContent = "";
+            totalElem.textContent = "";
+            return;
+        }
+
+        const { percent, commission } = getBasePercent(nights, top);
+        basePercent = percent;
+        commissionValue = commission;
+
+        const adjustedPrice = base * (1 + basePercent / 100);
+        calculatedRent = (adjustedPrice / 30) * nights;
+
+        // выводим первоначальные значения
+        rentElem.textContent = Math.round(calculatedRent);
+        depositElem.textContent = Math.round(calculatedRent);
+        commissionElem.textContent = commissionValue;
+        totalElem.textContent = Math.round(calculatedRent + commissionValue);
     }
-  }
 
-  const totalPrice = basePrice + (basePrice * priceMultiplier);
+    function applyDepositReduction() {
+        let depositPercent = Number(depositPercentInput.value);
 
-  checkinPriceOutput.textContent = totalPrice.toFixed(2);
-  commissionOutput.textContent = commission.toFixed(2);
-}
+        if (!depositPercent) return; // 0% - ничего не делаем
+        if (depositPercent < 1) depositPercent = 1;
+        if (depositPercent > 50) depositPercent = 50;
 
-// Ставим слушатели событий
-nightsInput.addEventListener("input", calculate);
-basePriceInput.addEventListener("input", calculate);
-topTermCheckbox.addEventListener("change", calculate);
+        const base = Number(basePriceInput.value);
+        const nights = Number(nightsInput.value);
+
+        // уменьшаем залог на введенный процент
+        const actualDepositPercent = 100 - depositPercent;
+
+        // каждые -10% залога → +5% к базовой надбавке
+        const extraPercent = Math.floor(depositPercent / 10) * 5;
+
+        const finalPercent = basePercent + extraPercent;
+
+        const adjustedPrice = base * (1 + finalPercent / 100);
+        const newRent = (adjustedPrice / 30) * nights;
+
+        rentElem.textContent = Math.round(newRent);
+
+        // залог = аренда * actualDepositPercent / 100
+        depositElem.textContent = Math.round(newRent * (actualDepositPercent / 100));
+
+        totalElem.textContent = Math.round(newRent + commissionValue);
+    }
+
+    function calculate() {
+        calculateBase();
+        applyDepositReduction();
+    }
+
+    basePriceInput.addEventListener("input", calculate);
+    nightsInput.addEventListener("input", calculate);
+    depositPercentInput.addEventListener("input", calculate);
+    topTermCheckbox.addEventListener("change", calculate);
+
+    resetBtn.addEventListener("click", () => {
+        basePriceInput.value = "";
+        nightsInput.value = "";
+        depositPercentInput.value = "";
+        topTermCheckbox.checked = false;
+
+        rentElem.textContent = "";
+        depositElem.textContent = "";
+        commissionElem.textContent = "";
+        totalElem.textContent = "";
+    });
+
+    calculate();
+});
+

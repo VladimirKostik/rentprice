@@ -2,10 +2,8 @@
 <html lang="ru">
 
 <head>
-    <meta charset="UTF-8" />
+    <meta charset="UTF-8">
     <title>Калькулятор</title>
-
-    <!-- Подключение внешнего CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -16,26 +14,47 @@
 
             <h2>Калькулятор</h2>
 
-            <label for="nights">Количество ночей</label>
-            <input type="number" id="nights" />
-
+            <!-- 1. Базовая цена -->
             <label for="basePrice">Базовая цена</label>
             <input type="number" id="basePrice" />
 
+            <!-- 2. Количество ночей -->
+            <label for="nights">Количество ночей</label>
+            <input type="number" id="nights" />
+
+            <!-- 3. Процент снижения залога -->
+            <label for="depositPercent">Процент снижения залога (%)</label>
+            <input type="number" id="depositPercent" min="1" max="50" step="1" value="" />
+
+            <!-- 4. Топ термин -->
             <label>
                 <input type="checkbox" id="topTerm" />
                 Топ-термин
             </label>
 
-            <label for="checkinPrice">Цена к заселению</label>
+            <!-- 5. Аренда -->
+            <label for="checkinPrice">Аренда</label>
             <div id="checkinPrice" class="result"></div>
 
+            <!-- 6. Залог -->
+            <label for="deposit">Залог</label>
+            <div id="deposit" class="result"></div>
+
+            <!-- 7. Комиссия -->
             <label for="commission">Комиссия</label>
             <div id="commission" class="result"></div>
 
+            <!-- 8. Сумма к заселению -->
+            <label for="total">Сумма к заселению</label>
+            <div id="total" class="result"></div>
+
+            <!-- 9. Кнопка Сброс -->
+            <button id="resetBtn">Сброс</button>
+
         </div>
     </div>
-<script src="calculator.js"></script>
+
+    <script src="calculator.js"></script>
 </body>
 
 </html>
